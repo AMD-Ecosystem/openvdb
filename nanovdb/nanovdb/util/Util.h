@@ -40,6 +40,14 @@ typedef unsigned long long uint64_t;
 #endif
 #include <stdint.h> //    for types like int32_t etc
 #include <stddef.h> //    for size_t type
+#if defined(__HIP__)
+// Must precede <cassert>. HIP declares a __device__ overload of __assert_fail in
+// its runtime header; without it the glibc host-only declaration is the one in
+// scope, and every NANOVDB_ASSERT in device code fails to compile with
+// "no matching function for call to '__assert_fail'". Including this here keeps
+// device-side assertions working in debug builds rather than requiring NDEBUG.
+#include <hip/hip_runtime.h>
+#endif
 #include <cassert> //     for assert
 #include <cstdio> //      for stderr and snprintf
 #include <cmath> //       for sqrt and fma
